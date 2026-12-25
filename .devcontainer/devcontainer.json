@@ -1,0 +1,11 @@
+{
+  "name": "OnkeyCore Swift",
+  "image": "swift:latest",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "swiftlang.swift-vscode"
+      ]
+    }
+  }
+}

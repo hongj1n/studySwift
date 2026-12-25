@@ -1,4 +1,4 @@
-name: macOS Swift Build & Test
+name: Swift Build & Test
 
 on:
   push:
@@ -6,7 +6,22 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
+  build-linux:
+    runs-on: ubuntu-latest
+    container: swift:latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build
+        run: swift build -v
+
+      - name: Run Tests
+        run: swift test
+
+  build-macos:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: macos-15
 
     steps:
