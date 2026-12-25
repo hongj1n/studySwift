@@ -1,0 +1,20 @@
+name: macOS Swift Build & Test
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build
+        run: swift build -v
+
+      - name: Run Tests
+        run: swift test
