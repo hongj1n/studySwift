@@ -1,6 +1,7 @@
 {
   "name": "OnkeyCore Swift",
   "image": "swift:latest",
+  "postStartCommand": "git config --global --get-all safe.directory | grep -qxF \"${containerWorkspaceFolder}\" || git config --global --add safe.directory \"${containerWorkspaceFolder}\"",
   "customizations": {
     "vscode": {
       "extensions": [
